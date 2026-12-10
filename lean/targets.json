@@ -24,6 +24,30 @@
           "value": "若首个平方为负，有效 Krylov 链的首个非对角系数就不是实数，因此仅首项便足以否证论文的全阶正性猜想。"
         }
       },
+      "review": {
+        "boundary_cases": "Unit norm makes empty product spaces vacuous. A factor of dimension one is allowed. Zero or stationary evolution is included, and the first square from Eq. (3.5) remains defined when it is zero.",
+        "correspondence": {
+          "conclusion": "Eq. (3.5) gives the real expression μ₁² − μ₂. The conjecture requires it to be strictly greater than zero at index one.",
+          "correspondence": "The frozen Lean helpers follow the outer product, propagator, right partial trace, real trace quotient and iterated derivatives in this order. The last line asserts the stated strict inequality.",
+          "definitions": "Eq. (3.1) determines the joint evolution and hence the right partial trace of the evolved pure density. Eq. (3.2) normalizes the reduced overlap by initial purity. Eq. (3.3) supplies the real-time derivatives at zero.",
+          "hypotheses": "The two finite dimensions and the joint state and Hamiltonian vary universally. Unit norm, Hermiticity and time-independent evolution give the setting of §3.1 in tensor-product coordinates.",
+          "reviewer": "site-review-aAd6_jpeto4NsNIFRGtfeGjoUBMXGqx0DlFvVZ41Uo8",
+          "scope": "This registration covers the finite-dimensional first-square clause. The actual negative first square refutes universal all-index positivity. Higher-index signs under additional hypotheses remain a separate question.",
+          "source_statement": "The last paragraph of §3.1 on printed p. 15 conjectures strictly positive squared subsystem Lanczos coefficients for every index. The frozen statement selects index one and finite dimensions."
+        },
+        "dependencies": "The target imports Mathlib and defines each intermediate quantity locally. The separate proof candidate references the fixed TrureTuring disproof of the corresponding claim.",
+        "domains": "Finite-dimensional complex Hilbert factors have orthonormal product coordinates Fin a × Fin b. The vector uses the Euclidean norm, the Hamiltonian acts on the joint space, and time is real.",
+        "evidence": {
+          "audit_sha256": "420a706d72247cf5335ba864031112e81f5c1c0df6dfb286d2ae12271ebe9d29",
+          "owner_pull_request": 1,
+          "proposal_sha256": "47fc9971ea0879109d6cc0a488ae6511ff4c14a7ef27925828ef7981d54d911f"
+        },
+        "nonvacuity": "Normalized product vectors and Hermitian matrices supply admissible inputs. Every admissible initial reduced density has trace one and positive purity. The cited entangled two-qubit witness also fulfills both premises.",
+        "preparer": "site-publication-437bdd7fea639267e1a2d3b7b267e05553d509de",
+        "reviewer": "site-review-aAd6_jpeto4NsNIFRGtfeGjoUBMXGqx0DlFvVZ41Uo8",
+        "source_sha256": "b7d8311a255d9bd8488ae6b8a1d34f3477cf3f7845239b4b7744226c25f66fed",
+        "target_digest": "79c8e709ab7548ade4ad8954a43bc0491500c9139207fb81ab12e8d9fae28ecb"
+      },
       "source": {
         "authors": [
           "Pawel Caputa",
@@ -36,7 +60,7 @@
         "revision": "437bdd7fea639267e1a2d3b7b267e05553d509de",
         "sha256": "b7d8311a255d9bd8488ae6b8a1d34f3477cf3f7845239b4b7744226c25f66fed"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "79c8e709ab7548ade4ad8954a43bc0491500c9139207fb81ab12e8d9fae28ecb"
     }
   }
