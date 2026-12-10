@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If either dimension is zero, the tensor space has only the zero vector and no input meets the unit norm condition.",
+      "clause": "quantified-domain",
+      "conclusion": "The universal conclusion concerns subsystem A for every permitted input. Swapping labels is allowed by the universal quantifiers.",
+      "definitions": "Orthonormal bases identify the two finite-dimensional complex Hilbert spaces with coordinate spaces on Fin a and Fin b, using their product on the tensor space.",
+      "dependencies": "The coordinate representation uses Mathlib EuclideanSpace and complex matrices indexed by Fin a × Fin b.",
+      "hypotheses": "The domain permits arbitrary finite dimensions and arbitrary joint vectors subject to unit norm and Hamiltonians subject to Hermiticity.",
+      "nonvacuity": "One-dimensional factors admit unit states, and the fixed upstream theorem uses two-dimensional factors on both sides.",
+      "quantifiers": "Every pair of natural dimensions is universally quantified, followed by every joint complex vector and every joint matrix of the resulting size.",
+      "scope_and_credit": "The published conjecture is stated for a generic subsystem in §3.1. The frozen manuscript explicitly selects its finite-dimensional first coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the matrix exponential is the identity. The joint density then has trace one due to the unit norm.",
+      "clause": "normalized-pure-state",
+      "conclusion": "The normalized joint density is the initial state used to define the time-dependent reduced overlap and its two derivatives.",
+      "definitions": "The initial density is the rank-one outer product of the vector with its complex conjugate, written Matrix.vecMulVec v (star v).",
+      "dependencies": "The construction starts from the ket in Eq. (3.1), and Appendix C.1.1 explicitly uses the full pure initial density.",
+      "hypotheses": "The Lean equality ‖ψ‖ = 1 enforces normalization. The pair index permits entangled states among the allowed pure states.",
+      "nonvacuity": "Product unit vectors meet the hypothesis. The archived normalized two-qubit witness supplies an entangled admissible vector.",
+      "quantifiers": "The joint initial state is chosen universally from the unit sphere of the complex Euclidean tensor space.",
+      "scope_and_credit": "The paper supplies the pure-state setting. The product initial states treated separately in Appendix C.1.1 form a restricted subclass.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the propagator is the identity. A zero Hamiltonian is allowed and yields stationary reduced dynamics.",
+      "clause": "hermitian-evolution",
+      "conclusion": "The propagator sends the initial density to U times that density times U adjoint, following the ket evolution in Eq. (3.1).",
+      "definitions": "NormedSpace.exp applies to the real-time scalar multiple of the complex matrix scaled by minus the imaginary unit. Uᴴ is the adjoint of U.",
+      "dependencies": "Mathlib supplies the operator-norm matrix exponential, complex scalar multiplication and the conjugate transpose.",
+      "hypotheses": "H.IsHermitian is the frozen hypothesis for fixed H. Real time is the input to the propagator and return amplitude.",
+      "nonvacuity": "Hermitian joint Hamiltonians exist in every inhabited dimension. The fixed proof establishes Hermiticity for its specific matrix.",
+      "quantifiers": "Each fixed Hermitian matrix acts on the entire joint space. The propagator is defined for every real value of time.",
+      "scope_and_credit": "Eq. (3.1) fixes the negative imaginary exponent and the unitary joint dynamics. Reduced dynamics are then obtained by partial trace.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional B leaves a single summand in the reduction. Empty factors are excluded by the unit norm premise.",
+      "clause": "right-partial-trace",
+      "conclusion": "The reduction produces the matrix ρ_A(t) that enters each trace in Eq. (3.2).",
+      "definitions": "The A matrix element at i,j sums the joint element at (i,k),(j,k) over every basis index k of B.",
+      "dependencies": "The Lean helper is a finite sum over Fin b applied to the evolved rank-one joint density.",
+      "hypotheses": "The chosen product coordinates place subsystem B in the right tensor factor. The same basis index appears in both matrix positions.",
+      "nonvacuity": "A product unit state yields a trace-one marginal. The fixed witness likewise uses the right partial trace of an actual state.",
+      "quantifiers": "For each admissible joint state and Hamiltonian, the right partial trace is taken for every real time and each pair of A indices.",
+      "scope_and_credit": "The main text uses the reduction to subsystem A, and Appendix C.1.1 below Eq. (C.1) names Tr_B explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the numerator equals the denominator, so R_A(0) = 1 for the admissible states.",
+      "clause": "return-amplitude",
+      "conclusion": "Taking the real part of each trace in Lean retains the value of Eq. (3.2) and gives a real-valued quotient.",
+      "definitions": "The numerator traces the ordered product of the current and initial A marginals. The fixed denominator is the trace of the squared initial A marginal.",
+      "dependencies": "The quotient uses both reduced density evaluations and Mathlib matrix trace and Complex.re, with the second factor fixed at time zero.",
+      "hypotheses": "The marginals are Hermitian density matrices. The trace of their product is real by the adjoint identity and cyclicity of trace.",
+      "nonvacuity": "A trace-one positive semidefinite marginal has at least one nonzero eigenvalue. Its purity is the positive sum of the squares of its eigenvalues.",
+      "quantifiers": "The return amplitude is a real-valued function of all real t for each admissible state and Hamiltonian.",
+      "scope_and_credit": "The return amplitude in Eq. (3.2) uses the authors’ initial purity normalization, and the following paragraph identifies it as real.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth moment equals the return amplitude at zero. In the stationary boundary case the first and second moments vanish.",
+      "clause": "time-moments",
+      "conclusion": "The first and second real derivatives are the two moments that enter the first square in Eq. (3.5).",
+      "definitions": "The moment equals the iterated ordinary derivative of the real-valued return amplitude, evaluated at real time zero.",
+      "dependencies": "The frozen helper uses Mathlib iteratedDeriv applied to lanczosReturnAmplitude at zero.",
+      "hypotheses": "The matrix exponential is analytic in real time and the denominator is a fixed positive scalar under the frozen hypotheses.",
+      "nonvacuity": "The fixed upstream theorem records a zero first derivative and a nonzero second derivative for its admissible witness.",
+      "quantifiers": "The moment helper takes a natural derivative order, and the proposition uses orders one and two for each admissible input.",
+      "scope_and_credit": "Eq. (3.3) defines these real-time moments, and Eq. (3.5) uses them directly in the first squared coefficient.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The paper describes zero as terminating the recursion near Eq. (3.6). The first square is defined from Eq. (3.5) even at this boundary.",
+      "clause": "strict-first-square",
+      "conclusion": "The frozen proposition asserts strict positivity. The cited declaration proves its negation with an admissible negative first square.",
+      "definitions": "The squared coefficient is the first moment squared minus the second moment, the real expression in Eq. (3.5).",
+      "dependencies": "The conclusion uses the two moments of the fixed reduced overlap. The proof candidate imports the fixed TrureTuring result separately.",
+      "hypotheses": "The hypotheses are unit norm and Hermiticity on the finite tensor product. Entanglement is allowed and no assumption of nontermination is imposed.",
+      "nonvacuity": "The normalized two-qubit upstream witness satisfies both premises and gives minus 126 divided by 337, excluding even universal nonnegativity.",
+      "quantifiers": "The positivity is universal over both dimensions, the unit joint state and the fixed Hermitian Hamiltonian. The coefficient index is fixed to one.",
+      "scope_and_credit": "Caputa, Di Giulio and Loc formulate all-index positivity. The manuscript registers the finite-dimensional first-index clause, and TrureTuring supplies its disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "47fc9971ea0879109d6cc0a488ae6511ff4c14a7ef27925828ef7981d54d911f",
+  "repository": "lean4human/L4H-20261210-063021-F604-CaputaDiGiulioLocFirstLanczosPositivity",
+  "reviewer_operation": "site-review-aAd6_jpeto4NsNIFRGtfeGjoUBMXGqx0DlFvVZ41Uo8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README gives the quantified domain, unit pure initial state, Hermitian evolution, right partial trace, fixed initial purity normalization, real-time derivatives at zero and strict first-square inequality. Every component is anchored verbatim in the frozen README and Target.lean. The source is arXiv:2606.20790v2, §3.1, Eqs. (3.1)–(3.3) and (3.5), together with the final positivity conjecture on printed p. 15 and the termination context on p. 16. The registration explicitly limits the index and dimension scope. Appendix C.1.1 gives the separate product-state conclusion on printed p. 59.",
+  "source_digest": "b7d8311a255d9bd8488ae6b8a1d34f3477cf3f7845239b4b7744226c25f66fed",
+  "target_id": "proposition"
+}

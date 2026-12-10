@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ and $B$ be finite-dimensional complex Hilbert spaces. For a unit vector $\\psi$ on $A\\otimes B$ and a time-independent Hermitian Hamiltonian $H$ on $A\\otimes B$, define the subsystem return amplitude by",
+      "id": "quantified-domain",
+      "lean_fragment": "  ∀ (a b : ℕ) (ψ : EuclideanSpace ℂ (Fin a × Fin b))\n    (H : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a unit vector $\\psi$ on $A\\otimes B$ and a time-independent Hermitian Hamiltonian $H$",
+      "id": "normalized-pure-state",
+      "lean_fragment": "  ‖ψ‖ = 1 → H.IsHermitian → 0 < (lanczosMoment ψ H 1)^2 - lanczosMoment ψ H 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "U(t)=e^{-\\mathrm{i}tH},\\qquad\n\\rho_A(t)=\\operatorname{Tr}_B\\!\\left(U(t)|\\psi\\rangle\\langle\\psi|U(t)^\\dagger\\right),\\qquad",
+      "id": "hermitian-evolution",
+      "lean_fragment": "  let U := NormedSpace.exp (t • ((-Complex.I) • H))\n  U * lanczosInitialDensity ψ * Uᴴ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In product coordinates, $\\operatorname{Tr}_B(X)_{ij}=\\sum_k X_{(i,k),(j,k)}$.",
+      "id": "right-partial-trace",
+      "lean_fragment": "  fun i j => ∑ k, X (i, k) (j, k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_A(t)=\\frac{\\operatorname{Tr}(\\rho_A(t)\\rho_A(0))}{\\operatorname{Tr}(\\rho_A(0)^2)}.",
+      "id": "return-amplitude",
+      "lean_fragment": "  (Matrix.trace (lanczosReducedDensity ψ H t * lanczosReducedDensity ψ H 0)).re /\n    (Matrix.trace (lanczosReducedDensity ψ H 0 * lanczosReducedDensity ψ H 0)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mu_n^{(A)}=R_A^{(n)}(0)$.",
+      "id": "time-moments",
+      "lean_fragment": "  iteratedDeriv n (lanczosReturnAmplitude ψ H) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl(b_1^{(A)}\\bigr)^2=\\bigl(\\mu_1^{(A)}\\bigr)^2-\\mu_2^{(A)}>0.\n$$\nThis is the finite-dimensional $n=1$ clause of the all-index conjecture in §3.1.",
+      "id": "strict-first-square",
+      "lean_fragment": "  ‖ψ‖ = 1 → H.IsHermitian → 0 < (lanczosMoment ψ H 1)^2 - lanczosMoment ψ H 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-437bdd7fea639267e1a2d3b7b267e05553d509de",
+  "reading": {
+    "en": {
+      "contribution": "The target states Eq. (3.5) as a strict universal inequality over finite-dimensional tensor factors, unit pure states and fixed Hermitian Hamiltonians. The fixed upstream declaration refutes this clause with a negative first square.",
+      "credit": "Pawel Caputa, Giuseppe Di Giulio and Tran Quang Loc formulate the conjecture and give the first-square identity in arXiv:2606.20790v2. Their Appendix C.1.1 concludes nonnegativity for product initial states. TrureTuring supplies the fixed entangled two-qubit disproof.",
+      "motivation": "The authors use moments of a reduced-state overlap to prescribe subsystem Lanczos coefficients. The sign of the first square determines whether the first off-diagonal coefficient can be real.",
+      "statement": "Let $A$ and $B$ be finite-dimensional complex Hilbert spaces. For a unit vector $\\psi$ on $A\\otimes B$ and a time-independent Hermitian Hamiltonian $H$ on $A\\otimes B$, define the subsystem return amplitude by\n$$\nU(t)=e^{-\\mathrm{i}tH},\\qquad\n\\rho_A(t)=\\operatorname{Tr}_B\\!\\left(U(t)|\\psi\\rangle\\langle\\psi|U(t)^\\dagger\\right),\\qquad\nR_A(t)=\\frac{\\operatorname{Tr}(\\rho_A(t)\\rho_A(0))}{\\operatorname{Tr}(\\rho_A(0)^2)}.\n$$\nWrite $\\mu_n^{(A)}=R_A^{(n)}(0)$. Is the first squared subsystem Lanczos coefficient strictly positive for every such choice of $A,B,\\psi,H$?\n$$\n\\bigl(b_1^{(A)}\\bigr)^2=\\bigl(\\mu_1^{(A)}\\bigr)^2-\\mu_2^{(A)}>0.\n$$\nThis is the finite-dimensional $n=1$ clause of the all-index conjecture in §3.1.",
+      "title": "Caputa–Di Giulio–Loc’s subsystem Lanczos positivity conjecture (first coefficient in finite dimensions)"
+    },
+    "zh": {
+      "contribution": "题面将式 (3.5) 的严格不等式写成对任意有限维张量因子、任意整体单位纯态及固定厄米哈密顿量的命题。固定上游声明给出首项平方为负的反例。",
+      "credit": "Pawel Caputa、Giuseppe Di Giulio 与 Tran Quang Loc 在 arXiv:2606.20790v2 提出猜想并给出首项恒等式。附录 C.1.1 得到乘积初态首项非负的结论。TrureTuring 提供了固定的纠缠双量子比特否证。",
+      "motivation": "论文用约化密度矩阵返回振幅的矩定义子系统 Lanczos 系数。首项平方的符号决定第一个非对角系数能否为实数。",
+      "statement": "设 $A$ 和 $B$ 是有限维复希尔伯特空间。对 $A\\otimes B$ 上任一单位向量 $\\psi$ 和任一与时间无关的厄米哈密顿量 $H$，定义子系统返回振幅\n$$\nU(t)=e^{-\\mathrm{i}tH},\\qquad\n\\rho_A(t)=\\operatorname{Tr}_B\\!\\left(U(t)|\\psi\\rangle\\langle\\psi|U(t)^\\dagger\\right),\\qquad\nR_A(t)=\\frac{\\operatorname{Tr}(\\rho_A(t)\\rho_A(0))}{\\operatorname{Tr}(\\rho_A(0)^2)}.\n$$\n记 $\\mu_n^{(A)}=R_A^{(n)}(0)$。对上述所有 $A,B,\\psi,H$，首个子系统 Lanczos 系数的平方是否总是严格为正？\n$$\n\\bigl(b_1^{(A)}\\bigr)^2=\\bigl(\\mu_1^{(A)}\\bigr)^2-\\mu_2^{(A)}>0.\n$$\n这是第 3.1 节全阶猜想中有限维的 $n=1$ 情形。",
+      "title": "Caputa、Di Giulio 与 Loc 的子系统 Lanczos 正性猜想（有限维首项）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-063021-F604-CaputaDiGiulioLocFirstLanczosPositivity",
+  "review_scope": {
+    "boundary_cases": "Unit norm makes empty product spaces vacuous. A factor of dimension one is allowed. Zero or stationary evolution is included, and the first square from Eq. (3.5) remains defined when it is zero.",
+    "correspondence": {
+      "conclusion": "Eq. (3.5) gives the real expression μ₁² − μ₂. The conjecture requires it to be strictly greater than zero at index one.",
+      "correspondence": "The frozen Lean helpers follow the outer product, propagator, right partial trace, real trace quotient and iterated derivatives in this order. The last line asserts the stated strict inequality.",
+      "definitions": "Eq. (3.1) determines the joint evolution and hence the right partial trace of the evolved pure density. Eq. (3.2) normalizes the reduced overlap by initial purity. Eq. (3.3) supplies the real-time derivatives at zero.",
+      "hypotheses": "The two finite dimensions and the joint state and Hamiltonian vary universally. Unit norm, Hermiticity and time-independent evolution give the setting of §3.1 in tensor-product coordinates.",
+      "reviewer": "site-review-aAd6_jpeto4NsNIFRGtfeGjoUBMXGqx0DlFvVZ41Uo8",
+      "scope": "This registration covers the finite-dimensional first-square clause. The actual negative first square refutes universal all-index positivity. Higher-index signs under additional hypotheses remain a separate question.",
+      "source_statement": "The last paragraph of §3.1 on printed p. 15 conjectures strictly positive squared subsystem Lanczos coefficients for every index. The frozen statement selects index one and finite dimensions."
+    },
+    "dependencies": "The target imports Mathlib and defines each intermediate quantity locally. The separate proof candidate references the fixed TrureTuring disproof of the corresponding claim.",
+    "domains": "Finite-dimensional complex Hilbert factors have orthonormal product coordinates Fin a × Fin b. The vector uses the Euclidean norm, the Hamiltonian acts on the joint space, and time is real.",
+    "nonvacuity": "Normalized product vectors and Hermitian matrices supply admissible inputs. Every admissible initial reduced density has trace one and positive purity. The cited entangled two-qubit witness also fulfills both premises.",
+    "preparer": "site-publication-437bdd7fea639267e1a2d3b7b267e05553d509de",
+    "reviewer": "site-review-aAd6_jpeto4NsNIFRGtfeGjoUBMXGqx0DlFvVZ41Uo8",
+    "source_sha256": "b7d8311a255d9bd8488ae6b8a1d34f3477cf3f7845239b4b7744226c25f66fed",
+    "target_digest": "79c8e709ab7548ade4ad8954a43bc0491500c9139207fb81ab12e8d9fae28ecb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pawel Caputa",
+      "Giuseppe Di Giulio",
+      "Tran Quang Loc"
+    ],
+    "locator": "§3.1, printed pp. 14–15 (PDF pp. 15–16), Eqs. (3.1)–(3.3) and (3.5). The positivity conjecture is in the paragraph at the bottom of printed p. 15. This target records its finite-dimensional n = 1 clause.",
+    "path": "README.md",
+    "prior_credit": "Caputa, Di Giulio and Loc derived Eq. (3.5) and established nonnegativity for product initial states in Appendix C.1.1. The fixed TrureTuring theorem gives an entangled two-qubit counterexample to the unrestricted finite-dimensional first-coefficient clause.",
+    "revision": "437bdd7fea639267e1a2d3b7b267e05553d509de",
+    "sha256": "b7d8311a255d9bd8488ae6b8a1d34f3477cf3f7845239b4b7744226c25f66fed"
+  },
+  "source_digest": "b7d8311a255d9bd8488ae6b8a1d34f3477cf3f7845239b4b7744226c25f66fed",
+  "sources": {
+    "README.md": {
+      "sha256": "b7d8311a255d9bd8488ae6b8a1d34f3477cf3f7845239b4b7744226c25f66fed"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators Matrix.Norms.L2Operator\n\nprivate noncomputable def lanczosInitialDensity {a b : ℕ}\n    (v : Fin a × Fin b → ℂ) : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ :=\n  Matrix.vecMulVec v (star v)\n\nprivate noncomputable def lanczosJointDensity {a b : ℕ}\n    (ψ : EuclideanSpace ℂ (Fin a × Fin b))\n    (H : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) (t : ℝ) :\n    Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ :=\n  let U := NormedSpace.exp (t • ((-Complex.I) • H))\n  U * lanczosInitialDensity ψ * Uᴴ\n\nprivate noncomputable def lanczosRightPartialTrace {a b : ℕ}\n    (X : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) :\n    Matrix (Fin a) (Fin a) ℂ :=\n  fun i j => ∑ k, X (i, k) (j, k)\n\nprivate noncomputable def lanczosReducedDensity {a b : ℕ}\n    (ψ : EuclideanSpace ℂ (Fin a × Fin b))\n    (H : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) (t : ℝ) :\n    Matrix (Fin a) (Fin a) ℂ :=\n  lanczosRightPartialTrace (lanczosJointDensity ψ H t)\n\nprivate noncomputable def lanczosReturnAmplitude {a b : ℕ}\n    (ψ : EuclideanSpace ℂ (Fin a × Fin b))\n    (H : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) (t : ℝ) : ℝ :=\n  (Matrix.trace (lanczosReducedDensity ψ H t * lanczosReducedDensity ψ H 0)).re /\n    (Matrix.trace (lanczosReducedDensity ψ H 0 * lanczosReducedDensity ψ H 0)).re\n\nprivate noncomputable def lanczosMoment {a b : ℕ}\n    (ψ : EuclideanSpace ℂ (Fin a × Fin b))\n    (H : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ) (n : ℕ) : ℝ :=\n  iteratedDeriv n (lanczosReturnAmplitude ψ H) 0\n\n/-- Finite-dimensional first-coefficient clause of the positivity conjecture (Eq. (3.5)). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (a b : ℕ) (ψ : EuclideanSpace ℂ (Fin a × Fin b))\n    (H : Matrix (Fin a × Fin b) (Fin a × Fin b) ℂ),\n  ‖ψ‖ = 1 → H.IsHermitian → 0 < (lanczosMoment ψ H 1)^2 - lanczosMoment ψ H 2\n",
+    "state": "preparing",
+    "target_digest": "79c8e709ab7548ade4ad8954a43bc0491500c9139207fb81ab12e8d9fae28ecb"
+  },
+  "target_id": "proposition"
+}
