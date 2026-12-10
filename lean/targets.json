@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-063021-F604-CaputaDiGiulioLocFirstLanczosPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ and $B$ be finite-dimensional complex Hilbert spaces. For a unit vector $\\psi$ on $A\\otimes B$ and a time-independent Hermitian Hamiltonian $H$ on $A\\otimes B$, define the subsystem return amplitude by\n$$\nU(t)=e^{-\\mathrm{i}tH},\\qquad\n\\rho_A(t)=\\operatorname{Tr}_B\\!\\left(U(t)|\\psi\\rangle\\langle\\psi|U(t)^\\dagger\\right),\\qquad\nR_A(t)=\\frac{\\operatorname{Tr}(\\rho_A(t)\\rho_A(0))}{\\operatorname{Tr}(\\rho_A(0)^2)}.\n$$\nWrite $\\mu_n^{(A)}=R_A^{(n)}(0)$. Is the first squared subsystem Lanczos coefficient strictly positive for every such choice of $A,B,\\psi,H$?\n$$\n\\bigl(b_1^{(A)}\\bigr)^2=\\bigl(\\mu_1^{(A)}\\bigr)^2-\\mu_2^{(A)}>0.\n$$\nThis is the finite-dimensional $n=1$ clause of the all-index conjecture in §3.1.",
+          "title": "Caputa–Di Giulio–Loc’s subsystem Lanczos positivity conjecture (first coefficient in finite dimensions)",
+          "value": "A negative first square forces a nonreal first off-diagonal coefficient in the effective Krylov chain and suffices to refute the paper’s all-index positivity conjecture."
+        },
+        "zh": {
+          "statement": "设 $A$ 和 $B$ 是有限维复希尔伯特空间。对 $A\\otimes B$ 上任一单位向量 $\\psi$ 和任一与时间无关的厄米哈密顿量 $H$，定义子系统返回振幅\n$$\nU(t)=e^{-\\mathrm{i}tH},\\qquad\n\\rho_A(t)=\\operatorname{Tr}_B\\!\\left(U(t)|\\psi\\rangle\\langle\\psi|U(t)^\\dagger\\right),\\qquad\nR_A(t)=\\frac{\\operatorname{Tr}(\\rho_A(t)\\rho_A(0))}{\\operatorname{Tr}(\\rho_A(0)^2)}.\n$$\n记 $\\mu_n^{(A)}=R_A^{(n)}(0)$。对上述所有 $A,B,\\psi,H$，首个子系统 Lanczos 系数的平方是否总是严格为正？\n$$\n\\bigl(b_1^{(A)}\\bigr)^2=\\bigl(\\mu_1^{(A)}\\bigr)^2-\\mu_2^{(A)}>0.\n$$\n这是第 3.1 节全阶猜想中有限维的 $n=1$ 情形。",
+          "title": "Caputa、Di Giulio 与 Loc 的子系统 Lanczos 正性猜想（有限维首项）",
+          "value": "若首个平方为负，有效 Krylov 链的首个非对角系数就不是实数，因此仅首项便足以否证论文的全阶正性猜想。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pawel Caputa",
+          "Giuseppe Di Giulio",
+          "Tran Quang Loc"
+        ],
+        "locator": "§3.1, printed pp. 14–15 (PDF pp. 15–16), Eqs. (3.1)–(3.3) and (3.5). The positivity conjecture is in the paragraph at the bottom of printed p. 15. This target records its finite-dimensional n = 1 clause.",
+        "path": "README.md",
+        "prior_credit": "Caputa, Di Giulio and Loc derived Eq. (3.5) and established nonnegativity for product initial states in Appendix C.1.1. The fixed TrureTuring theorem gives an entangled two-qubit counterexample to the unrestricted finite-dimensional first-coefficient clause.",
+        "revision": "437bdd7fea639267e1a2d3b7b267e05553d509de",
+        "sha256": "b7d8311a255d9bd8488ae6b8a1d34f3477cf3f7845239b4b7744226c25f66fed"
+      },
+      "state": "preparing",
+      "target_digest": "79c8e709ab7548ade4ad8954a43bc0491500c9139207fb81ab12e8d9fae28ecb"
+    }
+  }
 }
